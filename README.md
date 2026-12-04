@@ -74,7 +74,7 @@ Edit **`lib/constants.ts`**. It is the only place you need to change. It holds:
 
 ## 5. School photos
 
-Real school photos are in `public/images/` (`about/`, `campus/`, `celebrations/`). They were cropped from screenshots of the school's Google Maps photos, then enhanced and saved as WebP. Each one is listed in `lib/constants.ts` (`ABOUT_PHOTO`, `CAMPUS_GALLERY`, `CELEBRATIONS`).
+Real school photos are in `public/images/` (`about/`, `campus/`, `celebrations/`). They are cleaned, enhanced versions of the school's photos, saved as WebP. Each one is listed in `lib/constants.ts` (`ABOUT_PHOTO`, `CAMPUS_GALLERY`, `CELEBRATIONS`).
 
 To add or replace a photo:
 
@@ -82,7 +82,6 @@ To add or replace a photo:
 2. Add an entry, or edit one, in `lib/constants.ts` with the `photo` path, a `title`, a `caption` and an accurate `alt` text. `position` (for example `"50% 30%"`) controls how the photo is cropped in its grid tile. The lightbox always shows the whole photo.
 3. The galleries are laid out for 2 campus photos and 3 celebration photos (see `SPANS`/`GRID` in `components/ui/Gallery.tsx`). If you change how many photos there are, adjust those lists.
 
-The original photos from the school will look sharper than these screenshot-based versions.
 `next/image` resizes, lazy-loads and serves modern formats automatically. If `photo` is set to `null`, an illustration labelled “Illustration” appears in its place.
 
 ## 6. Admission enquiries

@@ -171,8 +171,8 @@ export function AdmissionForm() {
 
   return (
     <section id="admission" aria-labelledby="admission-title" className="relative bg-teal pb-24 pt-20 sm:pb-28 sm:pt-24">
-      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" flip />
-      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" />
+      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" flip />
+      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" />
       <div className="container-page relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
         {/* Intro & quick contact */}
         <Reveal className="relative lg:sticky lg:top-28 lg:self-start">
@@ -219,7 +219,7 @@ export function AdmissionForm() {
               </span>
             ))}
           </p>
-          <Butterfly className="absolute -top-6 right-2 hidden w-14 animate-float lg:block" wing="#FFEFD2" inner="#FA699E" />
+          <Butterfly className="absolute -top-6 right-2 hidden w-14 animate-float lg:block" wing="#FFF7EC" inner="#FA699E" />
         </Reveal>
 
         {/* Form card */}

@@ -8,7 +8,7 @@ import { Flower, Wave } from "./illustrations/Decor";
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative bg-pink-mist pb-24 pt-20 sm:pb-28 sm:pt-24">
-      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" flip />
+      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" flip />
       <div className="container-page relative">
         <SectionHeading
           id="contact-title"

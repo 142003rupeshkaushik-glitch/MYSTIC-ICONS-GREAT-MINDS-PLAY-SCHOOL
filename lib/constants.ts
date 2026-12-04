@@ -340,7 +340,7 @@ export const CAMPUS_GALLERY: GalleryItem[] = [
     id: "campus-play-area",
     title: "Little Explorers at Play",
     caption: "Puzzles, alphabet mats and toys for little hands to explore every day.",
-    photo: "/images/campus/play-area.webp",
+    photo: "/images/campus/play-area-hd.webp",
     alt: "A child playing with a wooden puzzle on an alphabet play mat beside a slide and ride-on toy",
     position: "50% 55%",
   },
@@ -351,7 +351,7 @@ export const CELEBRATIONS: GalleryItem[] = [
     id: "event-teachers-day",
     title: "Teacher's Day Celebrations",
     caption: "Our little ones and their teachers celebrating Teacher's Day together.",
-    photo: "/images/celebrations/teachers-day.webp",
+    photo: "/images/celebrations/teachers-day-hd.webp",
     alt: "Teachers and children in yellow uniforms smiling in front of a Happy Teacher's Day board",
     position: "50% 45%",
   },
@@ -359,15 +359,15 @@ export const CELEBRATIONS: GalleryItem[] = [
     id: "event-lohri",
     title: "Lohri Celebrations",
     caption: "Celebrating Lohri with a colourful paper bonfire and festive cheer.",
-    photo: "/images/celebrations/lohri.webp",
+    photo: "/images/celebrations/lohri-hd.webp",
     alt: "Children in winter clothes standing beside a Happy Lohri board with a paper bonfire craft",
-    position: "50% 40%",
+    position: "50% 22%",
   },
   {
     id: "event-snowman-craft",
     title: "Snowman Craft Activity",
     caption: "Making a cotton-wool snowman together — learning through art and teamwork.",
-    photo: "/images/celebrations/snowman-craft.webp",
+    photo: "/images/celebrations/snowman-craft-hd.webp",
     alt: "Children in green uniforms sitting around a large snowman artwork made with cotton wool",
     position: "50% 50%",
   },
@@ -377,7 +377,7 @@ export const CELEBRATIONS: GalleryItem[] = [
  * Photo for the "About" section. Set src to null to show the illustration.
  */
 export const ABOUT_PHOTO: { src: string | null; alt: string } = {
-  src: "/images/about/classroom-handprint-art.webp",
+  src: "/images/about/classroom-handprint-art-hd.webp",
   alt: "Children in green school uniforms proudly holding up their colourful handprint paintings in class",
 };
 

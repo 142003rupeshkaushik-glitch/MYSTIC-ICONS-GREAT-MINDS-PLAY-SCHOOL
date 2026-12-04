@@ -15,8 +15,8 @@ export function BrandMark({ className, style }: Props) {
       {/* butterfly wings */}
       <path d="M23 23c-3-9-14-10-13-2 0 4 5 7 13 4z" fill="#FA699E" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       <path d="M25 23c3-9 14-10 13-2 0 4-5 7-13 4z" fill="#FA699E" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M23 26c-5 1-9 5-6 8 2 2 5 0 6-5z" fill="#FFEFD2" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M25 26c5 1 9 5 6 8-2 2-5 0-6-5z" fill="#FFEFD2" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M23 26c-5 1-9 5-6 8 2 2 5 0 6-5z" fill="#FFF7EC" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M25 26c5 1 9 5 6 8-2 2-5 0-6-5z" fill="#FFF7EC" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       <rect x="22.4" y="18" width="3.2" height="16" rx="1.6" fill={INK} />
       <path d="M23 18c-1-3-3-4-4-4M25 18c1-3 3-4 4-4" stroke={INK} strokeWidth="1.8" strokeLinecap="round" fill="none" />
     </svg>
@@ -203,7 +203,7 @@ export function Heart({ className, style, fill = "#FA699E" }: Props & { fill?: s
 }
 
 /** Wavy section divider. `fill` is the colour of the section *below*. */
-export function Wave({ className, fill = "#FFEFD2", flip = false }: { className?: string; fill?: string; flip?: boolean }) {
+export function Wave({ className, fill = "#FFF7EC", flip = false }: { className?: string; fill?: string; flip?: boolean }) {
   return (
     <svg
       viewBox="0 0 1440 80"

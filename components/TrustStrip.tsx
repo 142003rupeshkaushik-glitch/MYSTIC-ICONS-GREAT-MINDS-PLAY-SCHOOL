@@ -55,7 +55,7 @@ export function TrustStrip() {
           ))}
         </RevealGroup>
       </div>
-      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" />
+      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" />
     </section>
   );
 }

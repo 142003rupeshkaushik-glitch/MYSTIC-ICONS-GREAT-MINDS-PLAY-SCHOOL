@@ -7,8 +7,8 @@ import { Star, Wave } from "./illustrations/Decor";
 export function Events() {
   return (
     <section id="celebrations" aria-labelledby="events-title" className="relative bg-teal-mist pb-24 pt-20 sm:pb-28 sm:pt-24">
-      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" flip />
-      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" />
+      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" flip />
+      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" />
       <Star className="pointer-events-none absolute left-[8%] top-28 hidden w-8 animate-twinkle md:block" />
       <FloatingButterfly className="right-[8%] top-24 hidden h-10 w-11 md:block" delay={-4} />
       <div className="container-page relative">

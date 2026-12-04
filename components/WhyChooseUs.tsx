@@ -28,8 +28,8 @@ const ICONS: Record<WhyIcon, LucideIcon> = {
 export function WhyChooseUs() {
   return (
     <section id="why-us" aria-labelledby="why-title" className="relative bg-pink-mist pb-24 pt-20 sm:pb-28 sm:pt-24">
-      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" flip />
-      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFEFD2" />
+      <Wave className="absolute -top-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" flip />
+      <Wave className="absolute -bottom-px left-0 h-10 w-full sm:h-14" fill="#FFF7EC" />
       <FloatingButterfly className="left-[6%] top-24 hidden h-10 w-11 md:block" wing="#6AB0AF" inner="#FFD27A" />
       <div className="container-page relative">
         <SectionHeading
