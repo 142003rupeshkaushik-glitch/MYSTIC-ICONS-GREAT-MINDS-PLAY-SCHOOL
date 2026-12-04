@@ -332,7 +332,7 @@ export const CAMPUS_GALLERY: GalleryItem[] = [
     id: "campus-play-corner",
     title: "Colourful Play Corner",
     caption: "A cheerful corner with a slide, ride-on toys, toy shelves and a soft, fenced play area.",
-    photo: "/images/campus/play-corner.webp",
+    photo: "/images/campus/play-corner-hd.webp",
     alt: "Play corner with a red slide, ride-on toys, toy shelves and a soft play area behind a colourful pencil-shaped fence",
     position: "50% 60%",
   },
