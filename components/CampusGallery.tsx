@@ -38,7 +38,7 @@ export function CampusGallery() {
           ))}
         </RevealGroup>
         <div className="mt-12">
-          <Gallery items={CAMPUS_GALLERY} layout="bento" label="Campus gallery" />
+          <Gallery items={CAMPUS_GALLERY} layout="duo" label="Campus gallery" />
         </div>
       </div>
     </section>

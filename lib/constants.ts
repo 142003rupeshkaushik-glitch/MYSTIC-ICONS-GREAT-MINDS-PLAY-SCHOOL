@@ -307,13 +307,16 @@ export type GalleryItem = {
   title: string;
   caption: string;
   /**
-   * Path to a real photo in /public, e.g. "/images/campus/classroom.jpg".
-   * Leave as null to show the illustrated placeholder.
+   * Path to a real photo in /public, e.g. "/images/campus/classroom.webp".
+   * Set to null to fall back to the illustrated placeholder (`scene`).
    */
   photo: string | null;
-  /** Describe what the real photo shows (used as alt text). */
+  /** Describe what the photo actually shows (used as alt text). */
   alt: string;
-  scene: SceneKind;
+  /** Optional CSS object-position for cropping in gallery tiles, e.g. "50% 30%". */
+  position?: string;
+  /** Illustration used only when `photo` is null. */
+  scene?: SceneKind;
 };
 
 export const CAMPUS_HIGHLIGHTS = [
@@ -326,44 +329,20 @@ export const CAMPUS_HIGHLIGHTS = [
 
 export const CAMPUS_GALLERY: GalleryItem[] = [
   {
-    id: "campus-classroom",
-    title: "Bright & Colourful Classrooms",
-    caption: "Cheerful walls and cosy corners that make learning feel like play.",
-    photo: null,
-    alt: "A bright and colourful preschool classroom",
-    scene: "classroom",
+    id: "campus-play-corner",
+    title: "Colourful Play Corner",
+    caption: "A cheerful corner with a slide, ride-on toys, toy shelves and a soft, fenced play area.",
+    photo: "/images/campus/play-corner.webp",
+    alt: "Play corner with a red slide, ride-on toys, toy shelves and a soft play area behind a colourful pencil-shaped fence",
+    position: "50% 60%",
   },
   {
-    id: "campus-play",
-    title: "Child-Friendly Play Spaces",
-    caption: "Safe, open spaces for little explorers to move and play.",
-    photo: null,
-    alt: "A child-friendly play area",
-    scene: "playarea",
-  },
-  {
-    id: "campus-art",
-    title: "Creative Corners",
-    caption: "Where crayons, colours and imagination come together.",
-    photo: null,
-    alt: "An art and craft corner",
-    scene: "artcorner",
-  },
-  {
-    id: "campus-reading",
-    title: "Clean & Cosy Surroundings",
-    caption: "Tidy, hygienic spaces to rest, read and recharge.",
-    photo: null,
-    alt: "A clean and cosy reading corner",
-    scene: "reading",
-  },
-  {
-    id: "campus-welcome",
-    title: "A Warm Welcome",
-    caption: "A welcoming atmosphere from the moment little ones arrive.",
-    photo: null,
-    alt: "The welcoming entrance of the school",
-    scene: "welcome",
+    id: "campus-play-area",
+    title: "Little Explorers at Play",
+    caption: "Puzzles, alphabet mats and toys for little hands to explore every day.",
+    photo: "/images/campus/play-area.webp",
+    alt: "A child playing with a wooden puzzle on an alphabet play mat beside a slide and ride-on toy",
+    position: "50% 55%",
   },
 ];
 
@@ -371,52 +350,35 @@ export const CELEBRATIONS: GalleryItem[] = [
   {
     id: "event-teachers-day",
     title: "Teacher's Day Celebrations",
-    caption: "Little hands, big thank-yous for the teachers who care.",
-    photo: null,
-    alt: "Children celebrating Teacher's Day",
-    scene: "teachersday",
+    caption: "Our little ones and their teachers celebrating Teacher's Day together.",
+    photo: "/images/celebrations/teachers-day.webp",
+    alt: "Teachers and children in yellow uniforms smiling in front of a Happy Teacher's Day board",
+    position: "50% 45%",
   },
   {
-    id: "event-summer-camp",
-    title: "Summer Camp Activities",
-    caption: "Games, creativity and new friendships all summer long.",
-    photo: null,
-    alt: "Children enjoying summer camp activities",
-    scene: "summercamp",
+    id: "event-lohri",
+    title: "Lohri Celebrations",
+    caption: "Celebrating Lohri with a colourful paper bonfire and festive cheer.",
+    photo: "/images/celebrations/lohri.webp",
+    alt: "Children in winter clothes standing beside a Happy Lohri board with a paper bonfire craft",
+    position: "50% 40%",
   },
   {
-    id: "event-creative",
-    title: "Creative Learning Experiences",
-    caption: "Hands-on art and craft that sparks curiosity.",
-    photo: null,
-    alt: "Children doing a creative craft activity",
-    scene: "craft",
-  },
-  {
-    id: "event-group",
-    title: "Group Activities",
-    caption: "Learning to share, take turns and play together.",
-    photo: null,
-    alt: "Children sitting in a circle for a group activity",
-    scene: "circle",
-  },
-  {
-    id: "event-classroom",
-    title: "Classroom Moments",
-    caption: "Everyday discoveries that become lasting memories.",
-    photo: null,
-    alt: "Children building with blocks in the classroom",
-    scene: "blocks",
+    id: "event-snowman-craft",
+    title: "Snowman Craft Activity",
+    caption: "Making a cotton-wool snowman together — learning through art and teamwork.",
+    photo: "/images/celebrations/snowman-craft.webp",
+    alt: "Children in green uniforms sitting around a large snowman artwork made with cotton wool",
+    position: "50% 50%",
   },
 ];
 
 /**
- * Optional photo for the "About" section. Leave null to show the illustration.
- * Example: "/images/about/classroom.jpg"
+ * Photo for the "About" section. Set src to null to show the illustration.
  */
 export const ABOUT_PHOTO: { src: string | null; alt: string } = {
-  src: null,
-  alt: "Children learning and playing together in a Mystic Icons Great Minds classroom",
+  src: "/images/about/classroom-handprint-art.webp",
+  alt: "Children in green school uniforms proudly holding up their colourful handprint paintings in class",
 };
 
 /* ------------------------------------------------------------------------ */

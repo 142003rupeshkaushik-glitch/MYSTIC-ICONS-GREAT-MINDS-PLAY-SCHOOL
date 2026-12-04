@@ -72,18 +72,18 @@ Edit **`lib/constants.ts`**. It is the only place you need to change. It holds:
 - `LINKS.googleReviews`: paste the school's verified Google review link. While it is empty, the button says “Find Our Reviews on Google” and opens a Google Maps search for the school.
 - `LINKS.social`: add verified Instagram, Facebook or YouTube URLs. Only links that are filled in appear in the footer.
 
-## 5. Replacing illustrations with real photos
+## 5. School photos
 
-Every gallery image is currently an **original illustration** labelled “Illustration”. To use real school photos:
+Real school photos are in `public/images/` (`about/`, `campus/`, `celebrations/`). They were cropped from screenshots of the school's Google Maps photos, then enhanced and saved as WebP. Each one is listed in `lib/constants.ts` (`ABOUT_PHOTO`, `CAMPUS_GALLERY`, `CELEBRATIONS`).
 
-1. Add optimised JPG or WebP files (about 1600px wide, under 400 KB) to `public/images/campus/`, `public/images/activities/` or `public/images/about/`.
-2. In `lib/constants.ts`, set `photo` on the matching item and write an accurate `alt` text:
-   ```ts
-   { id: "campus-classroom", photo: "/images/campus/classroom.jpg", alt: "Children painting in our ground-floor classroom", ... }
-   ```
-3. For the About section, set `ABOUT_PHOTO.src`.
+To add or replace a photo:
 
-Photos are served through `next/image`, which resizes, lazy-loads and converts them to modern formats. The “Illustration” badge disappears automatically.
+1. Put the file in the right folder under `public/images/`. Landscape, about 1600–2200px wide, WebP or JPG.
+2. Add an entry, or edit one, in `lib/constants.ts` with the `photo` path, a `title`, a `caption` and an accurate `alt` text. `position` (for example `"50% 30%"`) controls how the photo is cropped in its grid tile. The lightbox always shows the whole photo.
+3. The galleries are laid out for 2 campus photos and 3 celebration photos (see `SPANS`/`GRID` in `components/ui/Gallery.tsx`). If you change how many photos there are, adjust those lists.
+
+The original photos from the school will look sharper than these screenshot-based versions.
+`next/image` resizes, lazy-loads and serves modern formats automatically. If `photo` is set to `null`, an illustration labelled “Illustration” appears in its place.
 
 ## 6. Admission enquiries
 

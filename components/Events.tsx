@@ -21,10 +21,10 @@ export function Events() {
               Little Moments, <span className="squiggle">Big Memories!</span>
             </>
           }
-          lead="From Teacher's Day to summer camp, every celebration is a chance to learn, laugh and grow together."
+          lead="From Teacher's Day to Lohri, every celebration is a chance to learn, laugh and grow together."
         />
         <div className="mt-12">
-          <Gallery items={CELEBRATIONS} layout="mosaic" label="Activities and celebrations gallery" />
+          <Gallery items={CELEBRATIONS} layout="feature" label="Activities and celebrations gallery" />
         </div>
       </div>
     </section>

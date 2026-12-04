@@ -8,23 +8,17 @@ import { PhotoOrScene } from "./PhotoOrScene";
 import { itemVariants } from "../ScrollAnimations";
 import { cn } from "@/lib/cn";
 
-type Layout = "bento" | "mosaic";
+type Layout = "duo" | "feature";
 
+/** Grid placement per item; layouts are designed for 2 ("duo") and 3 ("feature") photos. */
 const SPANS: Record<Layout, string[]> = {
-  bento: [
-    "sm:col-span-2 sm:row-span-2 lg:col-span-2 lg:row-span-2",
-    "",
-    "",
-    "",
-    "",
-  ],
-  mosaic: [
-    "lg:col-span-3",
-    "lg:col-span-3",
-    "lg:col-span-2",
-    "lg:col-span-2",
-    "sm:col-span-2 lg:col-span-2",
-  ],
+  duo: ["sm:col-span-2", ""],
+  feature: ["sm:col-span-2 lg:col-span-2 lg:row-span-2", "", ""],
+};
+
+const GRID: Record<Layout, string> = {
+  duo: "auto-rows-[280px] sm:grid-cols-3 sm:auto-rows-[360px] lg:auto-rows-[460px]",
+  feature: "auto-rows-[280px] sm:grid-cols-2 sm:auto-rows-[300px] lg:grid-cols-3 lg:auto-rows-[225px]",
 };
 
 export function Gallery({ items, layout, label }: { items: GalleryItem[]; layout: Layout; label: string }) {
@@ -71,9 +65,7 @@ export function Gallery({ items, layout, label }: { items: GalleryItem[]; layout
       <motion.ul
         className={cn(
           "grid gap-4 sm:gap-5",
-          layout === "bento"
-            ? "auto-rows-[220px] sm:grid-cols-2 sm:auto-rows-[200px] lg:grid-cols-4 lg:auto-rows-[220px]"
-            : "sm:grid-cols-2 lg:grid-cols-6 [&>li]:aspect-[4/3]",
+          GRID[layout],
         )}
         initial="hidden"
         whileInView="show"
@@ -93,7 +85,10 @@ export function Gallery({ items, layout, label }: { items: GalleryItem[]; layout
               aria-label={`Open larger view: ${item.title}`}
             >
               <span className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.06]">
-                <PhotoOrScene item={item} sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw" />
+                <PhotoOrScene
+                  item={item}
+                  sizes={i === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
+                />
               </span>
               <span className="absolute bottom-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-full border-2 border-ink bg-white/95 px-3.5 py-1.5">
                 <span className="font-display text-sm font-semibold leading-tight sm:text-base">{item.title}</span>
@@ -126,8 +121,8 @@ export function Gallery({ items, layout, label }: { items: GalleryItem[]; layout
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden rounded-[2rem] border-2 border-ink bg-cream-soft"
             >
-              <div className="relative aspect-[4/3] max-h-[70dvh] w-full bg-white">
-                <PhotoOrScene item={current} sizes="(min-width: 1024px) 980px, 94vw" />
+              <div className="relative h-[min(70dvh,620px)] w-full bg-ink">
+                <PhotoOrScene item={current} fit="contain" sizes="(min-width: 1024px) 980px, 94vw" />
               </div>
               <figcaption className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                 <div>

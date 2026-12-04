@@ -28,7 +28,7 @@ export function About() {
                 alt={ABOUT_PHOTO.alt}
                 fill
                 sizes="(min-width: 1024px) 540px, 92vw"
-                className="object-cover"
+                className="object-cover object-[50%_60%]"
               />
             ) : (
               <>
