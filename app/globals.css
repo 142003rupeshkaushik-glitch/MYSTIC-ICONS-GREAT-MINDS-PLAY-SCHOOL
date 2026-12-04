@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------------ */
+/*  Design tokens                                                           */
+/* ------------------------------------------------------------------------ */
+@theme {
+  /* Brand palette */
+  --color-cream: #ffefd2;
+  --color-cream-deep: #fbe2b6;
+  --color-cream-soft: #fff6e6;
+  --color-teal: #6ab0af;
+  --color-teal-light: #d3eae9;
+  --color-teal-mist: #e8f4f3;
+  --color-teal-dark: #2b6968;
+  --color-pink: #fa699e;
+  --color-pink-light: #fdd6e4;
+  --color-pink-mist: #feeaf1;
+  --color-pink-dark: #b3245a;
+  --color-green: #4add82;
+  --color-green-deep: #2fc76c;
+  --color-sun: #ffd27a;
+  --color-ink: #171717;
+  --color-ink-2: #444444;
+  --color-ink-3: #666666;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Typography (variables injected by next/font in layout.tsx) */
+  --font-display: var(--font-fredoka), "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-nunito), "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Shape & depth */
+  --radius-blob: 2.5rem;
+  --shadow-soft: 0 10px 30px -12px rgb(23 23 23 / 0.18);
+  --shadow-lift: 0 22px 45px -18px rgb(23 23 23 / 0.28);
+  --shadow-pop: 0 6px 0 0 rgb(23 23 23 / 0.9);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-flutter: flutter 0.32s ease-in-out infinite alternate;
+  --animate-wander: wander 16s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-sway: sway 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+    50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 4deg)); }
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(36px, -4px, 0); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(20deg); }
+  }
+  @keyframes flutter {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0.35); }
+  }
+  @keyframes wander {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-6deg); }
+    25% { transform: translate3d(40px, -26px, 0) rotate(8deg); }
+    50% { transform: translate3d(80px, 6px, 0) rotate(-4deg); }
+    75% { transform: translate3d(30px, 22px, 0) rotate(6deg); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translate3d(0, 0.6em, 0) rotate(2deg); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); }
+  }
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------------ */
+/*  Base                                                                    */
+/* ------------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-cream);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  section[id], [id].scroll-target {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background: var(--color-pink-light);
+    color: var(--color-ink);
+  }
+
+  /* Highly visible, consistent keyboard focus */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 0.6rem;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  Components                                                              */
+/* ------------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 2rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    border: 2px solid var(--color-ink);
+    transition:
+      transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+    box-shadow: 0 4px 0 0 var(--color-ink);
+    -webkit-tap-highlight-color: transparent;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 6px 0 0 var(--color-ink); }
+  .btn:active { transform: translateY(3px) scale(0.98); box-shadow: 0 1px 0 0 var(--color-ink); }
+  .btn:disabled { opacity: 0.65; cursor: progress; transform: none; }
+
+  .btn-primary { background: var(--color-green); color: var(--color-ink); }
+  .btn-primary:hover { background: var(--color-green-deep); }
+  .btn-secondary { background: var(--color-white, #fff); color: var(--color-ink); }
+  .btn-secondary:hover { background: var(--color-cream-soft); }
+  .btn-teal { background: var(--color-teal); color: var(--color-ink); }
+  .btn-pink { background: var(--color-pink); color: var(--color-ink); }
+  .btn-sm { min-height: 2.75rem; padding: 0.55rem 1.15rem; font-size: 0.95rem; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    color: var(--color-ink);
+  }
+
+  .card {
+    background: #fff;
+    border: 2px solid var(--color-ink);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-pop);
+  }
+
+  /* Hand-drawn style squiggle underline for highlighted words */
+  .squiggle {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8c12-6 22-6 34 0s22 6 34 0 22-6 34 0 10 4 14 2' fill='none' stroke='%23FA699E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.36em;
+    padding-bottom: 0.12em;
+  }
+
+  /* Headline word reveal (CSS-only so it never waits for JavaScript) */
+  .word-rise {
+    display: inline-block;
+    animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 100ms);
+  }
+  .pop-in {
+    animation: pop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  .dotted-bg {
+    background-image: radial-gradient(rgb(23 23 23 / 0.08) 1.4px, transparent 1.4px);
+    background-size: 22px 22px;
+  }
+}
+
+/* ------------------------------------------------------------------------ */
+/*  Accessibility: reduced motion                                           */
+/* ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .btn:hover, .btn:active { transform: none; }
+}
+
+/* Decorative ambient motion is paused on very small screens to save battery */
+@media (max-width: 480px) {
+  .motion-desktop-only { animation: none !important; }
 }
